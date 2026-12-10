@@ -1,6 +1,6 @@
-const VERSION = 'msc-guide-v22-ship-map-custom-marker';
+const VERSION = 'msc-guide-v23-geographic-ship-marker';
 const SHELL = `${VERSION}-shell`;
-const APP_FILES = ['./', './index.html', './assets/attraction-content.js', './manifest.webmanifest', './assets/buzios-azeda.jpg', './assets/buzios-joao-fernandes.jpg', './assets/buzios-orla-bardot.jpg', './assets/buzios-orla.jpg', './assets/buzios-ossos.jpg', './assets/buzios-pier.jpg', './assets/buzios-rua-pedras.jpg', './assets/icon-192.png', './assets/icon-512.png', './assets/icon.svg', './assets/maceio-bodega.jpg', './assets/maceio-feira.jpg', './assets/maceio-frances.jpg', './assets/maceio-letreiro.jpg', './assets/maceio-marco-corais.jpg', './assets/maceio-marco.jpg', './assets/maceio-pajucara.jpg', './assets/maceio-piscinas.jpg', './assets/maceio-ponta-verde.jpg', './assets/maceio-terminal.jpg', './assets/msc-virtuosa.jpg', './assets/salvador-bahia-news.jpg', './assets/salvador-elevador.jpg', './assets/salvador-farol.jpg', './assets/salvador-mercado.jpg', './assets/salvador-pelourinho-largo.jpg', './assets/salvador-pelourinho.jpg', './assets/salvador-sao-francisco.jpg', './assets/salvador-terreiro.jpg', './assets/santos-concais.jpg'];
+const APP_FILES = ['./', './index.html', './assets/leaflet.js', './assets/leaflet.css', './assets/attraction-content.js', './manifest.webmanifest', './assets/buzios-azeda.jpg', './assets/buzios-joao-fernandes.jpg', './assets/buzios-orla-bardot.jpg', './assets/buzios-orla.jpg', './assets/buzios-ossos.jpg', './assets/buzios-pier.jpg', './assets/buzios-rua-pedras.jpg', './assets/icon-192.png', './assets/icon-512.png', './assets/icon.svg', './assets/maceio-bodega.jpg', './assets/maceio-feira.jpg', './assets/maceio-frances.jpg', './assets/maceio-letreiro.jpg', './assets/maceio-marco-corais.jpg', './assets/maceio-marco.jpg', './assets/maceio-pajucara.jpg', './assets/maceio-piscinas.jpg', './assets/maceio-ponta-verde.jpg', './assets/maceio-terminal.jpg', './assets/msc-virtuosa.jpg', './assets/salvador-bahia-news.jpg', './assets/salvador-elevador.jpg', './assets/salvador-farol.jpg', './assets/salvador-mercado.jpg', './assets/salvador-pelourinho-largo.jpg', './assets/salvador-pelourinho.jpg', './assets/salvador-sao-francisco.jpg', './assets/salvador-terreiro.jpg', './assets/santos-concais.jpg'];
 
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(SHELL).then(cache => cache.addAll(APP_FILES)).then(() => self.skipWaiting()));
@@ -15,7 +15,7 @@ self.addEventListener('fetch', event => {
   const url = new URL(request.url);
   if (request.method !== 'GET') return;
   if (url.origin !== self.location.origin) {
-    if (request.destination === 'image') event.respondWith(caches.open(`${VERSION}-images`).then(async cache => { const saved = await cache.match(request); try { const response = await fetch(request); if (response.ok || response.type === 'opaque') cache.put(request, response.clone()); return response; } catch { return saved || Response.error(); } }));
+    if (request.destination === 'image' && url.hostname !== 'tile.openstreetmap.org') event.respondWith(caches.open(`${VERSION}-images`).then(async cache => { const saved = await cache.match(request); try { const response = await fetch(request); if (response.ok || response.type === 'opaque') cache.put(request, response.clone()); return response; } catch { return saved || Response.error(); } }));
     return;
   }
   if (request.mode === 'navigate') {
