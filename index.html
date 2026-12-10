@@ -72,6 +72,21 @@ header{background:linear-gradient(90deg,rgba(5,31,43,.91) 0%,rgba(5,31,43,.76) 5
 @media(min-width:900px){.hero-copy{min-height:270px}}
 @media(max-width:700px){.hero-copy{min-height:0;align-items:flex-start;padding:10px 0}.hero-copy>div:first-child{width:100%;max-width:100%;padding:14px 15px}.hero-copy h1{font-size:52px;margin:10px 0}.hero-copy p{font-size:15px;line-height:1.4;max-width:290px}.kicker{font-size:11px}.hero-actions{margin-top:15px}.install-button,.hero-link{font-size:13px}.offline-note{font-size:11px}}
 @media(max-width:370px){.hero-copy h1{font-size:48px}}
+<style id="readable-place-card-type">
+@media(max-width:700px){
+  .panel .map-section .place-list .place-card .place-details h4{font-size:15px!important;line-height:1.3!important;margin-bottom:6px!important}
+  .panel .map-section .place-list .place-card .place-details p{font-size:13px!important;line-height:1.45!important;margin:6px 0 8px!important}
+  .panel .map-section .place-list .place-card .place-access,.panel .map-section .place-list .place-card .place-priority{font-size:10px!important;line-height:1.35!important;padding:3px 7px!important}
+  .panel .map-section .place-list .place-card .place-distance{font-size:11px!important;line-height:1.4!important}
+  .panel .map-section .place-list .place-card .place-rating,.panel .map-section .place-list .place-card .place-source,.panel .map-section .place-list .place-card .place-photo-credit{font-size:10px!important;line-height:1.4!important;padding:4px 6px!important}
+  .panel .map-section .place-list .place-card .place-actions .place-attraction,.panel .map-section .place-list .place-card .place-actions .place-open{font-size:11px!important;line-height:1.25!important;min-height:36px!important;padding:6px 9px!important}
+  .panel .map-section .place-list .place-card{grid-template-columns:20px 64px minmax(0,1fr)!important;gap:8px!important;padding:9px!important}
+  .panel .map-section .place-list .place-card img,.panel .map-section .place-list .place-card .place-image{width:64px!important;height:64px!important}
+  .panel .map-section .place-list .place-card input{margin-top:20px!important}
+  .panel .map-section .place-list .place-group-title{font-size:13px!important}
+  .panel .map-section .map-credit{font-size:12px!important;line-height:1.45!important}
+}
+</style>
 </style></head><body>
 <header><div class="hero"><div class="brand"><span class="brand-mark" aria-hidden="true">MV</span><span>GUIA DE BOLSO <span class="brand-dot">•</span> DEZ 2026</span><span id="offline-status" class="connection"><i></i><span>Online</span></span></div><div class="hero-copy"><div><div class="kicker">12—19 dezembro 2026 <span>·</span> Brasil</div><h1>MSC<br class="mobile-break"> Virtuosa</h1><p>Seu roteiro de bordo para aproveitar cada escala com tranquilidade.</p><div class="hero-actions"><button id="install-app" class="install-button" hidden>↓ <span>Instalar guia</span></button><a href="#itinerario" class="hero-link" onclick="show('inicio')">Ver itinerário <span>↓</span></a></div></div><div class="hero-art" aria-hidden="true"><span class="sun"></span><span class="wave wave-one"></span><span class="wave wave-two"></span><span class="ship">✦</span></div></div><div class="offline-note">Guia disponível offline após a primeira visita. Mapas e rotas precisam de internet. No iPhone: Compartilhar → Adicionar à Tela de Início.</div></div></header>
 <main>
