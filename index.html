@@ -30,6 +30,22 @@ table{border-collapse:collapse;width:100%;font-size:14px}td,th{padding:10px;text
 
 .place-rating{display:inline-block;margin:0 0 5px;padding:3px 6px;border-radius:7px;background:#fff3d9;color:#704b0c;font-size:9px;font-weight:850;line-height:1.25;text-decoration:none}.place-rating span{color:#c17c00}.place-rating:hover{text-decoration:underline;text-underline-offset:2px}.place-rating--none{background:#f0f1ec;color:#687976;font-weight:700}.place-card .place-source{display:block;margin:0 0 5px}
 
+
+/* Leitura confortável em telas pequenas: substitui os tamanhos compactos dos cards. */
+@media(max-width:700px){
+  .place-list{grid-template-columns:1fr;gap:8px;max-height:360px;padding:2px}
+  .place-card{grid-template-columns:20px 68px minmax(0,1fr);gap:9px;padding:10px;min-height:0}
+  .place-card input{margin-top:24px}
+  .place-card img,.place-symbol,.place-image{width:68px;height:68px}
+  .place-card h4{font-size:15px;line-height:1.3;margin:0 0 5px}
+  .place-card p{font-size:13px;line-height:1.45;margin:5px 0 7px}
+  .place-access,.place-priority{font-size:10px;padding:3px 7px;margin:0 4px 4px 0}
+  .place-distance{font-size:11px;line-height:1.35}
+  .place-rating,.place-source,.place-photo-credit{font-size:10px;line-height:1.35;padding:4px 6px;margin:0 4px 5px 0}
+  .place-actions{gap:7px;margin-top:4px}
+  .place-actions .place-attraction,.place-actions .place-open{font-size:11px!important;min-height:36px!important;padding:6px 9px!important;line-height:1.2}
+  .place-group-title{font-size:12px;padding:7px 2px}
+}
 </style>
 <style>
 .photo-dialog{width:min(960px,calc(100vw - 28px));max-width:none;max-height:calc(100dvh - 28px);padding:0;border:1px solid #ffffff30;border-radius:20px;background:#102f3b;color:#fff;box-shadow:0 24px 90px #0008;overflow:hidden}
